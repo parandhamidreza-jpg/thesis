@@ -1,0 +1,140 @@
+---
+title: "Master Thesis"
+author: "Hamdireza Parand"
+format: html
+editor: visual
+---
+
+# **Title**
+
+An optimized time series prediction framework for Surveillance of non-communicable diseases in mass gatherings using EHR data from EDs in AKTIN dataset looking at injuries in the 2024 UEFA Championship.
+
+## Abstract
+
+**Title**
+
+An optimized time series prediction framework for Surveillance of non-communicable diseases in mass gatherings using EHR data from EDs in AKTIN dataset during the 2024 UEFA Championship.
+
+**Background**
+
+In the summer of 2024, Germany hosted the 17th edition of the UEFA Men’s European Championship. During the tournament, 2.7 million spectators attended games, while 6.2 million visitors gathered at 18 fan zones across host cities. Hosting such large sporting events poses significant public health challenges, including the risk of infectious disease spread, a rise in non-communicable diseases (NCDs), accidents, and injuries due to large crowds, increased travel, and close contact among spectators \[3\]. Methods previously applied in infectious disease surveillance for predicting expected case counts and detecting aberrations were directly transferred to NCD surveillance. However, initial evaluations during UEFA EURO 2024 indicated that predicted values for certain NCD indicators, such as injuries, systematically overestimated actual case numbers.
+
+**Objectives**
+
+Although various statistical methods and algorithms for syndromic surveillance have been studied, none have specifically addressed syndromic surveillance of NCDs and the challenges mentioned. This study aims to fill this gap by comparing different methods for predicting routinely updated time-series data and detecting aberrations.
+
+**Methods**
+
+German Emergency Data Registry AKTIN (Aktionsbündnis zur Verbesserung der Kommunikations- und Informationstechnologie in der Intensiv- und Notfallmedizin) is a data privacy-compliant infrastructure for the use of routine medical data. 58 EDs in 12 German Federal States voluntarily provide data for research and surveillance purposes daily. The dataset currently contains more than 9 million observations (eg. ED visits). We defined syndrome definitions for traumatic injuries and included all patients from all EDs that fitted the syndrome definition in the analysis. The output of our time series analysis is defined as the expected number of patients fitting the syndrome definition on each day. We then performed multiple cross-validation techniques internally validate the prediction model. Finally the model was applied to the UEFA Championships period to externally validate the predictions of the model on a temporal validation set.
+
+**Results**
+
+…….. ED visits matched our inclusion criteria in the training set, and …….. in the test set. The predictors used in the final prediction model are …………… . The model predicted the number of patients within a ….. range of the observed counts in ….. of days and failed in ….. of cases. The R-squared, Mean Absolute Error, Mean Squared Error, Pearson correlation and Negative Binomial deviations are as follows.
+
+**Discussion**
+
+Our findings suggest that……………………………………………………………………………
+
+**Keywords**
+
+Surveillance; aberration detection; mass gathering
+
+## Introduction
+
+## Methods
+
+``` r
+#### Data Cleaning:1. Remove duplicates 2. Change names of EDs and other variables when needed. 3. Define a new variables as "feat_syndrome_INJ_U" (Potentially other syndrome definitions like ACE and MI), being the number of patients that match a syndrome definition. 4. Prepare the final dataframe for analysis . 5. keep a version control of the DFs with the following naming convention: DataFrame-analysis-[date last edited]. 
+```
+
+The system currently in place at RKI, follows the protocol described by Farrington et al. (1996) and by Noufaily et al. (2012) known as “Flexible Farrington Algorithm” that is based on the negative binomial regression. To further develop the methodology used for NCD syndromic surveillance, we will compare the following methods to the current method in place:
+
+1\. We will conduct a cluster analysis to identify similarity structures in the emergency department data, allowing for differentiated classification of the emergency departments, which will form the basis for further analysis. Then, we will calculate the Expected values for each cluster using the current “Flexible Farrington” algorithm, based on historical data and then aggregate them
+
+into a single value.
+
+2\. Using a random effects model, we will analyze the data from each individual ED separately, then aggregate the coefficients and make predictions.
+
+3\. We will also apply other frequently used algorithms in syndromic surveillance to compare their performance. These include Early Aberration Reporting System (EARS), Cumulative Sum Control Chart (CUSUM), and rising activity, multilevel mixed effects, indicator emphasis’ (RAMMIE).
+
+Internal validation: We will use cross-validation to split the dataset into training and test subsets multiple times, to ensure minimal over-fitting.
+
+External validation: We will use the UEFA Championships period as the temporal external validation set, to assess model performance in a time period of Irregular activity, in which we expect to have higher cases than usual. For evaluation, measures of goodness of fit such as R-squared and error-based metrics such as Mean Absolute Error, Mean Squared Error, Pearson correlation, as well as Negative Binomial deviations, will be compared and reported.
+
+##For
+
+Data Source(s) / Database(s): German Emergency Data Registry AKTIN
+
+### Descrption
+
+#### Table 1.
+
+Describe based on "nokeda_gender", "nokeda_age21" , "nokeda_triage_value", "Syndromes: Injury, Cardiac".
+
+``` r
+arsenal::tableby()
+gtsummary::tbl_summary()
+#Categorical: count, proportions, missing
+#Continuos: Measures of central tendancy (choose between the two types)
+```
+
+#### Clustering:
+
+The goal is to cluster the "nokeda_ed" based on simillarity with respect to the count of "feat\_" family.
+
+``` r
+library(cluster)
+#prepare the dataframe required
+#1. Standardization
+scale()
+
+#2. Calculatet the distance matrix
+dist(data , method = )
+
+#3. Do the clustering
+model_fit <- hclust( , method = ) 
+
+#4.Visualize the results
+#the dendogramm
+plot(model_fit); rect.hclust(model_fit, k = , border = "") 
+ggplot2()
+#scatterplot
+clusplot()
+
+#6.Describe the data using the clusters. Anything interesting?
+```
+
+``` r
+
+#4.Hierarcical clustering > number of clusters 
+#5. K-means > optimize clusters 
+#6.Describe the data using the clusters. Try to speculate the problem.  
+#7. now for "new" EDs with less than "n" number of months worth of data we use the baseline of the coresponding cluster.
+```
+
+### Prediction
+
+1.  Use the same algorithm as "Flexible Ferrington" but using the cluster data.
+
+``` r
+#Run the Algorithm on EDs within each cluster and repeat across cluster. Agregate the estimates for clusters and compare with the the predictions from the "current" method.
+```
+
+2.  Produce estimates with unclustered data (Switch to EARS and RAMMIE and RNN,and do the same).
+3.  Incorporate an aging variable "ED_age" as ++1 for every day that data is available from that ED.
+
+``` r
+# For EDs with less than 365??? for "ED_age", give less weight of the estimate in the process of aggreation. 
+```
+
+4.  Produce estimates (Switch to EARS and RAMMIE and RNN,and do the same).
+
+<!-- -->
+
+5.  internally validate calibration ,Discrimination.
+
+``` r
+#Assess Predictions. Metrics: SeSp , ppv, goodness of fit, ROC against the estimates of the current method.
+```
+
+6.  Externally validate. Do a benchmark using the following metrics: Specificity, sensetivity, PPV, POD. Also total alarms/day or /outbreak. (how well the algorithms perform in terms of detecting the outbreak in the UEFA period.)
